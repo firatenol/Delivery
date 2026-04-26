@@ -46,20 +46,34 @@
 - Gradle 9.x
 
 ## 📦 Структура проекта
-delivery/
-├── common-libs/              # Общие библиотеки и DTO
-│   └── src/main/java/com/example/common/
-│       ├── http/
-│       │   ├── kafka/        # Kafka события
-│       │   ├── order/        # DTO для заказов
-│       │   └── payment/      # DTO для платежей
-├── order-service/            # Сервис заказов
-│   ├── api/                  # REST контроллеры
-│   ├── domain/               # Бизнес-логика
-│   │   └── db/               # JPA сущности и репозитории
-│   ├── external/             # HTTP клиенты
-│   └── kafka/                # Kafka producers/consumers
-├── payment-service/          # Сервис платежей
-├── delivery-service/         # Сервис доставки
-├── docker-compose.yml        # Инфраструктура
-└── build.gradle.kts          # Корневой build файл
+
+### Основные модули
+
+- **common-libs** — Общие библиотеки, DTO и события Kafka
+  - `http/kafka/` — Kafka события (OrderPaidEvent, DeliveryAssignedEvent)
+  - `http/order/` — DTO для заказов
+  - `http/payment/` — DTO для платежей
+
+- **order-service** (порт 8080) — Сервис управления заказами
+  - `api/` — REST контроллеры
+  - `domain/` — Бизнес-логика
+  - `domain/db/` — JPA сущности и репозитории
+  - `external/` — HTTP клиенты (payment-service)
+  - `kafka/` — Kafka producers и consumers
+
+- **payment-service** (порт 8081) — Сервис обработки платежей
+  - `api/` — REST контроллеры
+  - `domain/` — Бизнес-логика
+  - `domain/db/` — JPA сущности и репозитории
+
+- **delivery-service** (порт 8082) — Сервис управления доставкой
+  - `domain/` — Бизнес-логика
+  - `domain/db/` — JPA сущности и репозитории
+  - `kafka/` — Kafka consumers и producers
+
+### Конфигурация
+
+- `docker-compose.yml` — Инфраструктура (PostgreSQL, Kafka)
+- `.env.example` — Пример переменных окружения
+- `build.gradle.kts` — Корневой Gradle build файл
+- `settings.gradle.kts` — Настройки модулей
